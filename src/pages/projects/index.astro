@@ -2,7 +2,9 @@
 import PageLayout from "@layouts/PageLayout.astro";
 import PageHeader from "@/components/ui/PageHeader.astro";
 import ProjectCard from "@/components/cards/ProjectCard.astro";
-import { PROJECTS } from "@/constants/projects";
+import { getProjects } from "@utils/projects";
+
+const projects = await getProjects();
 ---
 
 <PageLayout
@@ -13,16 +15,16 @@ import { PROJECTS } from "@/constants/projects";
         <PageHeader
             eyebrow="Portafolio"
             title="Proyectos"
-            description={`Una selección de proyectos en los que he trabajado. ${PROJECTS.length} en total.`}
+            description={`Una selección de proyectos en los que he trabajado. ${projects.length} en total.`}
         />
         <div
             class:list={[
                 "grid gap-6 md:grid-cols-2",
-                PROJECTS.length >= 3 && "lg:grid-cols-3",
+                projects.length >= 3 && "lg:grid-cols-3",
             ]}
         >
             {
-                PROJECTS.map((project) => (
+                projects.map((project) => (
                     <ProjectCard {project} headingLevel={2} />
                 ))
             }
