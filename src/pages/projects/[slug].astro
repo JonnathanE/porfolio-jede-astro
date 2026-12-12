@@ -1,16 +1,18 @@
 ---
 import type { GetStaticPaths } from "astro";
+import { render } from "astro:content";
 
 import PageLayout from "@layouts/PageLayout.astro";
 import Button from "@/components/ui/Button.astro";
+import Prose from "@/components/ui/Prose.astro";
 import Tag from "@/components/ui/Tag.astro";
 import TechTag from "@/components/ui/TechTag.astro";
 import ProjectGallery from "@/components/widgets/ProjectGallery.astro";
-import { PROJECTS, type Project } from "@/constants/projects";
+import { formatProjectDate, getProjects, type Project } from "@utils/projects";
 
-export const getStaticPaths = (() =>
-    PROJECTS.map((project) => ({
-        params: { slug: project.slug },
+export const getStaticPaths = (async () =>
+    (await getProjects()).map((project) => ({
+        params: { slug: project.id },
         props: { project },
     }))) satisfies GetStaticPaths;
 
@@ -19,11 +21,14 @@ interface Props {
 }
 
 const { project } = Astro.props;
+const { title, summary, date, tag, category, role, tech, images, siteUrl, repoUrl } =
+    project.data;
+const { Content } = await render(project);
 ---
 
 <PageLayout
-    title={`${project.title} | Proyectos`}
-    description={project.summary}
+    title={`${title} | Proyectos`}
+    description={summary}
 >
     <div class="mx-auto flex max-w-215 flex-col gap-8 px-6 pt-12 pb-20">
         <a
@@ -41,24 +46,27 @@ const { project } = Astro.props;
             </span>
             <div class="flex flex-wrap items-center gap-3">
                 <h1 class="text-4xl font-extrabold leading-tight tracking-tight md:text-5xl">
-                    {project.title}
+                    {title}
                 </h1>
-                <Tag variant="soft">{project.tag}</Tag>
+                <Tag variant="soft">{tag}</Tag>
             </div>
-            <p class="text-lg leading-relaxed text-muted">{project.summary}</p>
-            <span class="font-mono text-[13px] text-muted">{project.date}</span>
+            <p class="text-lg leading-relaxed text-muted">{summary}</p>
+            <span class="font-mono text-[13px] text-muted">
+                <time datetime={date.toISOString()}>{formatProjectDate(date)}</time>
+                {role && <> · {role}</>}
+            </span>
             <div class="mt-1 flex flex-wrap gap-3">
                 {
-                    project.siteUrl && (
-                        <Button href={project.siteUrl} target="_blank">
+                    siteUrl && (
+                        <Button href={siteUrl} target="_blank">
                             Ver sitio web ↗
                         </Button>
                     )
                 }
                 {
-                    project.repoUrl && (
+                    repoUrl && (
                         <Button
-                            href={project.repoUrl}
+                            href={repoUrl}
                             variant="outline"
                             target="_blank"
                         >
@@ -69,26 +77,16 @@ const { project } = Astro.props;
             </div>
         </header>
 
-        <ProjectGallery images={project.images} title={project.title} />
+        {images.length > 0 && <ProjectGallery {images} {title} />}
 
         <div class="flex flex-wrap items-center gap-2">
-            <Tag variant="soft">{project.category}</Tag>
-            {project.tech.map((id) => <TechTag {id} />)}
+            <Tag variant="soft">{category}</Tag>
+            {tech.map((id) => <TechTag {id} />)}
         </div>
 
-        <article class="flex flex-col gap-5">
-            {
-                project.body.map((paragraph) => (
-                    <p class="text-[17px] leading-loose text-muted">
-                        {paragraph}
-                    </p>
-                ))
-            }
-            <h2 class="mt-3 text-2xl font-bold">Características</h2>
-            <ul class="flex list-disc flex-col gap-2 pl-6 text-[17px] leading-relaxed text-muted">
-                {project.features.map((feature) => <li>{feature}</li>)}
-            </ul>
-        </article>
+        <Prose>
+            <Content />
+        </Prose>
 
         <div
             class="flex flex-col items-center gap-3 rounded-2xl border border-line bg-surface-alt px-6 py-9 text-center"

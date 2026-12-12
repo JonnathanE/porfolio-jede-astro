@@ -2,9 +2,9 @@
 import { Picture } from "astro:assets";
 import { Icon } from "astro-icon/components";
 
-import type { Project } from "@/constants/projects";
 import Tag from "@/components/ui/Tag.astro";
 import TechTag from "@/components/ui/TechTag.astro";
+import { formatProjectDate, type Project } from "@utils/projects";
 
 interface Props {
     project: Project;
@@ -12,9 +12,11 @@ interface Props {
 }
 
 const { project, headingLevel = 3 } = Astro.props;
+const { title, summary, date, tag, tech, images, siteUrl, repoUrl } = project.data;
+const cover = images[0];
 const Heading = `h${headingLevel}` as const;
-const href = `/projects/${project.slug}`;
-const repoIcon = project.repoUrl?.includes("gitlab") ? "gitlab" : "github";
+const href = `/projects/${project.id}`;
+const repoIcon = repoUrl?.includes("gitlab") ? "gitlab" : "github";
 const repoLabel = repoIcon === "gitlab" ? "GitLab" : "GitHub";
 const linkClass =
     "relative z-10 flex h-11 w-11 items-center justify-center rounded-xl text-muted hover:bg-surface-alt hover:text-primary";
@@ -24,51 +26,64 @@ const linkClass =
     class="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface transition duration-200 motion-safe:hover:-translate-y-1 hover:border-primary hover:shadow-lg focus-within:border-primary"
 >
     <div class="block border-b border-line bg-surface-alt">
-        <Picture
-            src={project.images[0]}
-            alt={`Captura de ${project.title}`}
-            formats={["webp", "jpg"]}
-            width={640}
-            class="aspect-video w-full object-cover object-top"
-        />
+        {
+            cover ? (
+                <Picture
+                    src={cover}
+                    alt={`Captura de ${title}`}
+                    formats={["webp", "jpg"]}
+                    width={640}
+                    class="aspect-video w-full object-cover object-top"
+                />
+            ) : (
+                <div
+                    class="flex aspect-video w-full items-center justify-center p-6 text-center font-mono text-sm text-muted"
+                    aria-hidden="true"
+                >
+                    {title}
+                </div>
+            )
+        }
     </div>
     <div class="flex flex-1 flex-col gap-2.5 p-5">
-        <span class="font-mono text-xs text-muted">{project.date}</span>
+        <time datetime={date.toISOString()} class="font-mono text-xs text-muted">
+            {formatProjectDate(date)}
+        </time>
         <div class="flex flex-wrap items-center gap-2">
             <Heading class="text-xl font-bold text-text">
                 <a
                     href={href}
                     class="after:absolute after:inset-0 after:content-[''] group-hover:text-primary"
                 >
-                    {project.title}
+                    {title}
                 </a>
             </Heading>
-            <Tag variant="soft">{project.tag}</Tag>
+            <Tag variant="soft">{tag}</Tag>
         </div>
-        <p class="text-[15px] leading-relaxed text-muted">{project.summary}</p>
+        <p class="text-[15px] leading-relaxed text-muted">{summary}</p>
         <div class="mt-auto flex flex-wrap gap-1.5 pt-2">
-            {project.tech.map((id) => <TechTag {id} />)}
+            {tech.map((id) => <TechTag {id} />)}
         </div>
         {
-            (project.siteUrl || project.repoUrl) && (
+            (siteUrl || repoUrl) && (
                 <div class="flex gap-1 border-t border-line pt-3">
-                    {project.siteUrl && (
+                    {siteUrl && (
                         <a
-                            href={project.siteUrl}
+                            href={siteUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            aria-label={`Sitio web de ${project.title}`}
+                            aria-label={`Sitio web de ${title}`}
                             class={linkClass}
                         >
                             <Icon name="globe" size={22} />
                         </a>
                     )}
-                    {project.repoUrl && (
+                    {repoUrl && (
                         <a
-                            href={project.repoUrl}
+                            href={repoUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            aria-label={`Repositorio de ${project.title} en ${repoLabel}`}
+                            aria-label={`Repositorio de ${title} en ${repoLabel}`}
                             class={linkClass}
                         >
                             <Icon name={repoIcon} size={22} />

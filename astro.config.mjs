@@ -36,6 +36,8 @@ export default defineConfig({
   },
   integrations: [icon()],
   markdown: {
+    // Los diagramas Mermaid se renderizan en el navegador (ver MermaidDiagrams).
+    syntaxHighlight: { type: "shiki", excludeLangs: ["mermaid"] },
     shikiConfig: {
       themes: { light: "github-light", dark: "github-dark" },
     },

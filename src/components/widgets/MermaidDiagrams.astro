@@ -1,0 +1,50 @@
+<script>
+    const blocks = Array.from(
+        document.querySelectorAll<HTMLElement>("pre:has(> code.language-mermaid)"),
+    );
+
+    const isDark = () => document.documentElement.classList.contains("dark");
+
+    const renderAll = async () => {
+        const { default: mermaid } = await import("mermaid");
+        mermaid.initialize({
+            startOnLoad: false,
+            theme: isDark() ? "dark" : "neutral",
+            fontFamily: "inherit",
+        });
+
+        for (const [index, block] of blocks.entries()) {
+            const source = block.dataset.source ?? "";
+            try {
+                const { svg } = await mermaid.render(`mermaid-${index}`, source);
+                block.innerHTML = svg;
+                block.setAttribute("role", "img");
+                block.setAttribute("aria-label", "Diagrama");
+            } catch (error) {
+                console.error("No se pudo renderizar el diagrama Mermaid", error);
+                block.textContent = source;
+            }
+            block.dataset.processed = "true";
+        }
+    };
+
+    if (blocks.length > 0) {
+        blocks.forEach((block) => {
+            block.dataset.source = block.textContent ?? "";
+            block.classList.add("mermaid");
+        });
+
+        void renderAll();
+
+        // Se vuelve a renderizar al cambiar entre modo claro y oscuro.
+        let wasDark = isDark();
+        new MutationObserver(() => {
+            if (isDark() === wasDark) return;
+            wasDark = isDark();
+            void renderAll();
+        }).observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ["class"],
+        });
+    }
+</script>
