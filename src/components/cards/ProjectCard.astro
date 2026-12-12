@@ -13,6 +13,7 @@ interface Props {
 
 const { project, headingLevel = 3 } = Astro.props;
 const { title, summary, date, tag, tech, images, siteUrl, repoUrl } = project.data;
+const cover = images[0];
 const Heading = `h${headingLevel}` as const;
 const href = `/projects/${project.id}`;
 const repoIcon = repoUrl?.includes("gitlab") ? "gitlab" : "github";
@@ -25,13 +26,24 @@ const linkClass =
     class="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface transition duration-200 motion-safe:hover:-translate-y-1 hover:border-primary hover:shadow-lg focus-within:border-primary"
 >
     <div class="block border-b border-line bg-surface-alt">
-        <Picture
-            src={images[0]}
-            alt={`Captura de ${title}`}
-            formats={["webp", "jpg"]}
-            width={640}
-            class="aspect-video w-full object-cover object-top"
-        />
+        {
+            cover ? (
+                <Picture
+                    src={cover}
+                    alt={`Captura de ${title}`}
+                    formats={["webp", "jpg"]}
+                    width={640}
+                    class="aspect-video w-full object-cover object-top"
+                />
+            ) : (
+                <div
+                    class="flex aspect-video w-full items-center justify-center p-6 text-center font-mono text-sm text-muted"
+                    aria-hidden="true"
+                >
+                    {title}
+                </div>
+            )
+        }
     </div>
     <div class="flex flex-1 flex-col gap-2.5 p-5">
         <time datetime={date.toISOString()} class="font-mono text-xs text-muted">

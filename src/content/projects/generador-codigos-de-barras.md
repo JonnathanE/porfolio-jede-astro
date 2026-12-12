@@ -7,10 +7,10 @@ category: "Full Stack"
 role: "Requisitos, arquitectura, desarrollo y despliegue"
 tech: ["python", "fastapi", "react", "typescript", "tailwind", "docker"]
 images:
-  - "../../assets/images/projects/01-barcode-generator.webp"
-  - "../../assets/images/projects/02-barcode-generator.webp"
-  - "../../assets/images/projects/03-barcode-generator.webp"
-  - "../../assets/images/projects/04-barcode-generator.webp"
+  - "../../assets/images/projects/generador-codigos-de-barras/01.webp"
+  - "../../assets/images/projects/generador-codigos-de-barras/02.webp"
+  - "../../assets/images/projects/generador-codigos-de-barras/03.webp"
+  - "../../assets/images/projects/generador-codigos-de-barras/04.webp"
 siteUrl: "https://barcode-generator-vert.vercel.app/"
 repoUrl: "https://github.com/JonnathanE/barcode-generator"
 ---

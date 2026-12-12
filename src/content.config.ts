@@ -30,8 +30,8 @@ const projects = defineCollection({
       category: z.string(),
       role: z.string().optional(),
       tech: z.array(z.enum(techIds)),
-      // La primera imagen es la portada de la tarjeta.
-      images: z.array(image()).nonempty(),
+      // La primera imagen es la portada de la tarjeta; sin imágenes se muestra un marcador.
+      images: z.array(image()).default([]),
       siteUrl: z.url().optional(),
       repoUrl: z.url().optional(),
       draft: z.boolean().default(false),

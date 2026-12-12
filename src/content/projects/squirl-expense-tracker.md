@@ -7,7 +7,7 @@ category: "Full Stack"
 role: "Diseño, arquitectura y desarrollo"
 tech: ["go", "react", "typescript", "postgresql", "tailwind", "docker"]
 images:
-  - "../../assets/images/projects/squirl.webp"
+  - "../../assets/images/projects/squirl-expense-tracker/01.webp"
 repoUrl: "https://github.com/JonnathanE/expense_tracker"
 ---
 
