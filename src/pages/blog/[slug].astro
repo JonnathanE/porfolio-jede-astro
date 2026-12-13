@@ -23,18 +23,19 @@ const { title, excerpt, date, category, tags } = post.data;
 const { Content } = await render(post);
 ---
 
-<PageLayout title={`${title} | Blog`} description={excerpt}>
+<PageLayout title={`${title} | Blog`} description={excerpt} readingProgress>
     <div class="mx-auto flex max-w-190 flex-col gap-8 px-6 pt-12 pb-20">
         <a
             href="/blog"
-            class="flex min-h-11 items-center self-start text-[15px] text-muted hover:underline"
+            class="group intro-fade flex min-h-11 items-center gap-2 self-start text-[15px] text-muted transition-colors hover:text-text"
         >
-            ← Volver al blog
+            <span aria-hidden="true" class="transition-transform duration-300 ease-out-strong group-hover:-translate-x-1">←</span>
+            <span class="link-underline">Volver al blog</span>
         </a>
 
-        <header class="flex flex-col gap-3.5">
+        <header class="intro-fade flex flex-col gap-4" style="--d: 80ms">
             <Tag variant="soft" class="self-start">{category}</Tag>
-            <h1 class="text-4xl font-extrabold leading-tight tracking-tight md:text-5xl">
+            <h1 class="text-[clamp(2.5rem,7vw,4.5rem)] text-display">
                 {title}
             </h1>
             <span class="font-mono text-[13px] text-muted">
@@ -52,9 +53,10 @@ const { Content } = await render(post);
         </Prose>
 
         <div
-            class="flex flex-col items-center gap-3 rounded-2xl border border-line bg-surface-alt px-6 py-9 text-center"
+            data-reveal
+            class="mt-8 flex flex-col items-center gap-4 rounded-[2rem] border border-line bg-surface-alt px-6 py-12 text-center"
         >
-            <h2 class="text-2xl font-bold">¿Te gustó este artículo?</h2>
+            <h2 class="text-3xl font-bold tracking-tight">¿Te gustó este artículo?</h2>
             <p class="text-muted">
                 Explora más publicaciones o escríbeme si quieres conversar
                 sobre el tema.

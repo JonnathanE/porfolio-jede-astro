@@ -8,16 +8,22 @@ interface Props {
 const { eyebrow, title, description } = Astro.props;
 ---
 
-<header class="flex flex-col gap-3">
-    <span class="font-mono text-xs tracking-widest text-primary font-medium uppercase">
+<header class="relative flex flex-col gap-6 pt-6 md:pt-10">
+    <span
+        class="intro-fade flex items-center gap-3 font-mono text-xs font-medium tracking-[0.18em] text-primary uppercase"
+    >
+        <span aria-hidden="true" class="h-px w-8 bg-primary"></span>
         {eyebrow}
     </span>
-    <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-text">
-        {title}
+    <h1 class="text-[clamp(3.25rem,11vw,8rem)] text-display text-text">
+        <span class="intro-line"><span style="--d: 80ms">{title}</span></span>
     </h1>
     {
         description && (
-            <p class="max-w-2xl text-lg leading-relaxed text-muted">
+            <p
+                class="intro-fade max-w-2xl text-lg leading-relaxed text-pretty text-muted md:text-xl"
+                style="--d: 220ms"
+            >
                 {description}
             </p>
         )

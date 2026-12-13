@@ -10,7 +10,7 @@ interface Props {
 const { images, title } = Astro.props;
 const hasMany = images.length > 1;
 const navButtonClass =
-    "absolute top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-line bg-surface/90 text-xl text-text shadow-sm backdrop-blur transition-colors hover:bg-surface-alt hover:text-primary disabled:cursor-default disabled:opacity-40";
+    "absolute top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-line bg-surface/90 text-xl text-text shadow-sm backdrop-blur transition-[background-color,color,transform] duration-150 ease-out-strong hover:bg-surface-alt hover:text-primary active:scale-[0.94] disabled:cursor-default disabled:opacity-40";
 ---
 
 {
@@ -23,7 +23,7 @@ const navButtonClass =
             <div class="relative">
                 <ul
                     data-track
-                    class="flex snap-x snap-mandatory overflow-x-auto scroll-smooth rounded-2xl border border-line bg-surface-alt [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                    class="flex snap-x snap-mandatory overflow-x-auto scroll-smooth rounded-3xl border border-line bg-surface-alt [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                     tabindex="0"
                     aria-label="Usa las flechas para cambiar de imagen"
                 >

@@ -2,27 +2,31 @@
 import { Icon } from "astro-icon/components";
 
 interface Props {
-    icon?: string;
+    index?: string;
     eyebrow: string;
     title: string;
     href?: string;
     linkLabel?: string;
 }
 
-const { icon, eyebrow, title, href, linkLabel } = Astro.props;
+const { index, eyebrow, title, href, linkLabel } = Astro.props;
 ---
 
-<div class="flex flex-wrap items-end justify-between gap-4">
-    <div>
+<div
+    data-reveal
+    class="flex flex-wrap items-end justify-between gap-x-8 gap-y-5 border-t border-line pt-6"
+>
+    <div class="flex flex-col gap-4">
         <span
-            class="font-mono text-xs tracking-widest text-primary font-medium uppercase"
+            class="flex items-center gap-3 font-mono text-xs font-medium tracking-[0.18em] text-muted uppercase"
         >
+            {index && <span class="text-primary">{index}</span>}
+            {index && <span aria-hidden="true" class="h-px w-8 bg-line" />}
             {eyebrow}
         </span>
         <h2
-            class="mt-2 flex items-center gap-3 text-3xl md:text-4xl font-extrabold tracking-tight text-text"
+            class="text-[clamp(2.5rem,6vw,4.5rem)] text-display text-text"
         >
-            {icon && <Icon name={icon} size={32} class="shrink-0 text-primary" />}
             {title}
         </h2>
     </div>
@@ -30,10 +34,16 @@ const { icon, eyebrow, title, href, linkLabel } = Astro.props;
         href && linkLabel && (
             <a
                 href={href}
-                class="inline-flex min-h-11 items-center gap-1.5 font-bold text-primary hover:underline"
+                class="group inline-flex min-h-11 items-center gap-2 font-semibold text-text"
             >
-                {linkLabel}
-                <Icon name="arrow-right" size={20} class="shrink-0" />
+                <span class="link-underline">{linkLabel}</span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-full border border-line transition-[background-color,border-color,color,transform] duration-200 ease-out-strong group-hover:border-primary group-hover:bg-primary group-hover:text-on-primary group-active:scale-[0.94]">
+                    <Icon
+                        name="arrow-right"
+                        size={18}
+                        class="transition-transform duration-300 ease-out-strong group-hover:translate-x-0.5"
+                    />
+                </span>
             </a>
         )
     }

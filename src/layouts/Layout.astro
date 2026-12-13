@@ -22,6 +22,7 @@ const {
         <meta name="viewport" content="width=device-width" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <Font cssVariable="--font-onest" preload />
+        <Font cssVariable="--font-jetbrains" />
         <meta name="generator" content={Astro.generator} />
         <!-- SEO -->
         <meta name="description" content={description} />
@@ -47,11 +48,21 @@ const {
             if (saved === "dark" || (!saved && prefersDark)) {
                 document.documentElement.classList.add("dark");
             }
+
+            // Los revelados al hacer scroll solo ocultan contenido si hay JS.
+            // Si el script de movimiento no llega a cargar, se muestra todo.
+            document.documentElement.classList.add("js");
+            window.setTimeout(() => {
+                if (!window.__motionReady) {
+                    document.documentElement.classList.remove("js");
+                }
+            }, 3000);
         </script>
     </head>
-    <body
-        class="bg-surface text-text antialiased transition-colors duration-300"
-    >
+    <body class="bg-surface text-text antialiased">
         <slot />
+        <script>
+            import "@/scripts/motion";
+        </script>
     </body>
 </html>

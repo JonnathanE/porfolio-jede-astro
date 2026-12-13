@@ -16,7 +16,7 @@ import { EXPERIENCE } from "@/constants/experience";
             title="Experiencia"
             description="Dónde he trabajado y qué he construido."
         />
-        <ol class="flex flex-col gap-6">
+        <ol data-reveal-group class="flex flex-col">
             {
                 EXPERIENCE.map((experience) => (
                     <ExperienceCard {experience} />
@@ -24,10 +24,13 @@ import { EXPERIENCE } from "@/constants/experience";
             }
         </ol>
         <div
-            class="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-surface-alt p-7"
+            data-reveal
+            class="flex flex-wrap items-center justify-between gap-6 rounded-[2rem] border border-line bg-surface-alt p-8 md:p-10"
         >
-            <strong class="text-xl">¿Te interesa trabajar conmigo?</strong>
-            <Button href="/contact">Contáctame</Button>
+            <strong class="text-2xl font-bold tracking-tight md:text-3xl">
+                ¿Te interesa trabajar conmigo?
+            </strong>
+            <Button href="/contact" size="lg">Contáctame</Button>
         </div>
     </div>
 </PageLayout>
