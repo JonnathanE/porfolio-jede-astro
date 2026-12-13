@@ -10,6 +10,7 @@ export const TECHNOLOGIES = {
 	aws: { name: "AWS", icon: "amazonaws" },
 	awsLightsail: { name: "AWS Lightsail", icon: "amazonaws" },
 	bootstrap: { name: "Bootstrap", icon: "bootstrap" },
+	claudeCode: { name: "Claude Code", icon: "claude-code" },
 	copilot: { name: "GitHub Copilot", icon: "github-copilot" },
 	css: { name: "CSS", icon: "css-3" },
 	django: { name: "Django", icon: "django" },
@@ -64,7 +65,7 @@ export const TECH_CATEGORIES: TechCategory[] = [
 	{ title: "ETL / Datos", items: ["ssis"] },
 	{
 		title: "Herramientas",
-		items: ["nodejs", "supabase", "docker", "git", "github", "copilot", "aws"],
+		items: ["nodejs", "supabase", "docker", "git", "github", "copilot", "claudeCode", "aws"],
 	},
 	{ title: "Estilos y UI", items: ["tailwind", "bootstrap"] },
 ];
