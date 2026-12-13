@@ -1,29 +1,59 @@
 ---
+import { Icon } from "astro-icon/components";
+
 import { SITE } from "@/constants/site";
 import Button from "@/components/ui/Button.astro";
 ---
 
-<section class="mx-auto max-w-280 px-6 py-20">
+<section class="mx-auto max-w-280 px-6 py-24">
     <div
-        class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-12"
+        data-reveal
+        data-spotlight-area
+        class="scheme-dark relative isolate overflow-hidden rounded-[2rem] border border-line bg-surface px-7 py-14 text-text md:px-14 md:py-20"
     >
-        <div class="flex max-w-2xl flex-col gap-3">
-            <h2 class="text-3xl font-extrabold tracking-tight text-balance md:text-4xl">
-                ¿Tienes un puesto o un proyecto en mente?
-            </h2>
-            <p class="text-lg leading-relaxed text-muted">
-                Cuéntame qué necesitas y vemos si encajamos.
-            </p>
+        <div
+            aria-hidden="true"
+            class="bg-dot-grid pointer-events-none absolute inset-0 -z-10 opacity-60 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_65%)]"
+        >
         </div>
-        <div class="flex shrink-0 flex-wrap gap-3">
-            <Button href="/contact">Contáctame</Button>
-            <Button
-                href="/contact"
-                variant="outline"
-                data-email={SITE.emailEncoded}
-            >
-                Escríbeme un correo
-            </Button>
+        <div
+            data-spotlight
+            aria-hidden="true"
+            class="pointer-events-none absolute -top-64 -left-64 -z-10 size-128 rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--color-primary)_45%,transparent),transparent_65%)] opacity-0 transition-opacity duration-500"
+        >
+        </div>
+        <div class="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+            <div class="flex max-w-2xl flex-col gap-5">
+                <span
+                    class="font-mono text-xs font-medium tracking-[0.18em] text-muted uppercase"
+                >
+                    Siguiente paso
+                </span>
+                <h2 class="text-[clamp(2.5rem,6vw,4.75rem)] text-display">
+                    ¿Tienes un puesto o un proyecto en mente?
+                </h2>
+                <p class="max-w-lg text-lg leading-relaxed text-muted">
+                    Cuéntame qué necesitas y vemos si encajamos.
+                </p>
+            </div>
+            <div class="flex shrink-0 flex-wrap gap-3">
+                <Button href="/contact" size="lg">
+                    Contáctame
+                    <Icon
+                        name="arrow-right"
+                        size={18}
+                        class="transition-transform duration-300 ease-out-strong group-hover/button:translate-x-0.5"
+                    />
+                </Button>
+                <Button
+                    href="/contact"
+                    variant="outline"
+                    size="lg"
+                    data-email={SITE.emailEncoded}
+                >
+                    Escríbeme un correo
+                </Button>
+            </div>
         </div>
     </div>
 </section>

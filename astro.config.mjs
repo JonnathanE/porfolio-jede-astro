@@ -16,6 +16,14 @@ export default defineConfig({
       subsets: ["latin"],
       fallbacks: ["sans-serif"],
     },
+    {
+      provider: fontProviders.fontsource(),
+      name: "JetBrains Mono",
+      cssVariable: "--font-jetbrains",
+      weights: ["400", "500"],
+      subsets: ["latin"],
+      fallbacks: ["monospace"],
+    },
   ],
   env: {
     schema: {

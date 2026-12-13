@@ -4,7 +4,6 @@ import { Icon } from "astro-icon/components";
 
 import PageLayout from "@layouts/PageLayout.astro";
 import Button from "@/components/ui/Button.astro";
-import Tag from "@/components/ui/Tag.astro";
 import SectionHeading from "@/components/ui/SectionHeading.astro";
 import ProjectCard from "@/components/cards/ProjectCard.astro";
 import PostCard from "@/components/cards/PostCard.astro";
@@ -28,6 +27,8 @@ const experiencePeriod = (exp: Experience) =>
     }`;
 const featuredProjects = (await getProjects()).slice(0, 3);
 const latestPosts = (await getPosts()).slice(0, 3);
+const [firstName, ...lastNames] = SITE.name.split(" ");
+const sectionIndex = (position: number) => String(position).padStart(2, "0");
 ---
 
 <PageLayout
@@ -35,140 +36,251 @@ const latestPosts = (await getPosts()).slice(0, 3);
     description="Desarrollador Full Stack especializado en Backend, con más de 4 años construyendo software para el sector financiero: APIs REST, bases de datos, ETL e interfaces."
     image="/images/perfil_hero.jpg"
 >
-    <section
-        class="mx-auto flex max-w-280 flex-wrap items-center gap-12 px-6 pt-16 pb-20"
-    >
-        <div class="flex min-w-0 flex-1 basis-120 flex-col gap-6">
-            <h1
-                class="text-5xl font-extrabold leading-[1.08] tracking-tight md:text-6xl"
-            >
-                Hola, soy <span class="inline-block text-primary">{SITE.name}</span>
-            </h1>
-            <div class="flex flex-wrap gap-2">
-                {SITE.roles.map((role) => <Tag variant="soft">{role}</Tag>)}
-            </div>
-            <p class="max-w-xl text-lg leading-relaxed text-pretty text-muted">
-                {SITE.tagline}
-            </p>
-            <div class="flex flex-wrap gap-3">
-                <Button href="/contact">
-                    <Icon name="email-plus" size={18} />
-                    Contáctame
-                </Button>
-                <Button href={SITE.cv} variant="outline" target="_blank">
-                    <Icon name="download-outline" size={18} />
-                    Descargar CV
-                </Button>
-            </div>
-            <div class="flex items-center gap-4">
-                <span class="text-muted">Encuéntrame en:</span>
+    <section class="relative isolate">
+        <div
+            aria-hidden="true"
+            class="bg-dot-grid pointer-events-none absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_70%_60%_at_30%_20%,black,transparent)]"
+        >
+        </div>
+        <div
+            class="mx-auto grid max-w-280 items-end gap-12 px-6 pt-14 pb-24 md:pt-20 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.8fr)] lg:gap-16"
+        >
+            <div class="flex min-w-0 flex-col gap-8">
                 {
-                    socialLinks.map(({ icon, href, label }) => (
+                    featuredExperience?.feature && (
                         <a
-                            href={href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={label}
-                            class="flex h-12 w-12 items-center justify-center rounded-xl hover:bg-surface-alt"
+                            href="/experience"
+                            class="intro-fade group inline-flex min-h-11 items-center gap-3 self-start rounded-full border border-line bg-surface/70 py-1.5 pr-4 pl-3 text-sm backdrop-blur transition-[border-color,transform] duration-200 ease-out-strong hover:border-text/25 active:scale-[0.97]"
                         >
-                            <Icon name={icon} size={28} />
-                        </a>
-                    ))
-                }
-            </div>
-        </div>
-        <div class="flex flex-1 basis-80 justify-center">
-            <Picture
-                src={HeroCharacter}
-                alt="Foto de Jonnathan Espinoza"
-                formats={["avif", "webp"]}
-                fallbackFormat="jpg"
-                width={896}
-                widths={[400, 672, 896]}
-                sizes="(min-width: 496px) 448px, calc(100vw - 48px)"
-                priority
-                class="aspect-square w-full max-w-md rounded-3xl border border-line object-cover object-[50%_25%]"
-            />
-        </div>
-    </section>
-
-    <section class="border-y border-line bg-surface-alt">
-        <div class="mx-auto flex max-w-280 flex-col gap-10 px-6 py-20">
-            <SectionHeading
-                eyebrow="Trayectoria"
-                icon="suitcase-line" title="Experiencia"
-                href="/experience"
-                linkLabel="Ver el detalle de mi experiencia"
-            />
-            {
-                featuredExperience?.feature && (
-                    <article class="grid gap-10 rounded-3xl bg-primary p-6 text-on-primary md:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-12 lg:p-12">
-                        <div class="flex flex-col gap-5">
-                            <span class="font-mono text-sm">
-                                {experiencePeriod(featuredExperience)}
+                            <span class="relative flex h-2 w-2">
+                                <span class="ping-soft absolute inset-0 rounded-full bg-primary" />
+                                <span class="relative h-2 w-2 rounded-full bg-primary" />
                             </span>
-                            <h3 class="text-[clamp(2.25rem,11.5vw,6rem)] leading-none font-extrabold tracking-tight lg:text-[clamp(4.5rem,7.5vw,6rem)]">
+                            <span class="text-muted">Ahora construyendo</span>
+                            <span class="font-semibold">
                                 {featuredExperience.feature.name}
-                            </h3>
-                            <p class="max-w-lg text-xl leading-snug font-bold text-pretty md:text-2xl">
-                                {featuredExperience.feature.product}
-                            </p>
-                            <p class="leading-relaxed">
-                                {featuredExperience.feature.role}
-                                <br />
-                                {featuredExperience.company}
-                            </p>
-                        </div>
-                        <dl class="self-center">
-                            {
-                                featuredExperience.feature.scope.map(
-                                    ({ label, detail }) => (
-                                        <div class="border-t border-on-primary/30 py-3.5 first:border-t-0 first:pt-0 last:pb-0">
-                                            <dt class="font-bold">{label}</dt>
-                                            <dd class="mt-0.5 text-[15px] leading-relaxed text-on-primary/85">
-                                                {detail}
-                                            </dd>
-                                        </div>
-                                    ),
-                                )
-                            }
-                        </dl>
-                    </article>
-                )
-            }
-            <div class="grid gap-x-12 gap-y-8 md:grid-cols-2">
-                {
-                    otherExperience.map((exp) => (
-                        <article class="flex flex-col gap-2 border-t border-line pt-5">
-                            <span class="font-mono text-xs text-muted">
-                                {experiencePeriod(exp)}
                             </span>
-                            <h3 class="text-lg font-bold leading-snug">
-                                {exp.title}
-                            </h3>
-                            <span class="font-semibold text-primary">
-                                {exp.company}
-                            </span>
-                            <p class="text-[15px] leading-relaxed text-muted">
-                                {exp.summary}
-                            </p>
-                        </article>
-                    ))
+                            <Icon
+                                name="arrow-right"
+                                size={14}
+                                class="text-muted transition-transform duration-300 ease-out-strong group-hover:translate-x-0.5"
+                            />
+                        </a>
+                    )
                 }
+
+                <h1 class="flex flex-col">
+                    <span
+                        class="intro-line text-2xl font-semibold tracking-tight text-muted md:text-3xl"
+                    >
+                        <span style="--d: 60ms">Hola, soy</span>
+                    </span>
+                    <span
+                        class="mt-2 text-[clamp(3.5rem,10.5vw,8.25rem)] text-display"
+                    >
+                        <span class="intro-line">
+                            <span style="--d: 140ms">{firstName}</span>
+                        </span>
+                        <span class="intro-line text-primary">
+                            <span style="--d: 220ms">{lastNames.join(" ")}</span>
+                        </span>
+                    </span>
+                </h1>
+
+                <ul
+                    class="intro-fade flex flex-col gap-1 font-mono sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3 text-[13px] text-muted"
+                    style="--d: 380ms"
+                >
+                    {
+                        SITE.roles.map((role, index) => (
+                            <li class="flex items-center gap-3">
+                                {index > 0 && (
+                                    <span aria-hidden="true" class="hidden text-line sm:inline">
+                                        /
+                                    </span>
+                                )}
+                                {role}
+                            </li>
+                        ))
+                    }
+                </ul>
+
+                <p
+                    class="intro-fade max-w-xl text-lg leading-relaxed text-pretty text-muted md:text-xl"
+                    style="--d: 460ms"
+                >
+                    {SITE.tagline}
+                </p>
+
+                <div
+                    class="intro-fade flex flex-wrap items-center gap-3"
+                    style="--d: 540ms"
+                >
+                    <Button href="/contact" size="lg">
+                        Contáctame
+                        <Icon
+                            name="arrow-right"
+                            size={18}
+                            class="transition-transform duration-300 ease-out-strong group-hover/button:translate-x-0.5"
+                        />
+                    </Button>
+                    <Button href={SITE.cv} variant="outline" size="lg" target="_blank">
+                        <Icon name="download-outline" size={18} />
+                        Descargar CV
+                    </Button>
+                    <div class="flex items-center gap-1 sm:ml-2">
+                        {
+                            socialLinks.map(({ icon, href, label }) => (
+                                <a
+                                    href={href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={label}
+                                    class="flex h-12 w-12 items-center justify-center rounded-full text-muted transition-[background-color,color,transform] duration-150 ease-out-strong hover:bg-surface-alt hover:text-text active:scale-[0.94]"
+                                >
+                                    <Icon name={icon} size={24} />
+                                </a>
+                            ))
+                        }
+                    </div>
+                </div>
             </div>
+
+            <figure class="relative mx-auto w-full max-w-sm lg:max-w-none">
+                <div
+                    class="intro-mask overflow-hidden rounded-[2rem] border border-line bg-surface-alt"
+                    style="--d: 120ms"
+                >
+                    <Picture
+                        src={HeroCharacter}
+                        alt="Foto de Jonnathan Espinoza"
+                        formats={["avif", "webp"]}
+                        fallbackFormat="jpg"
+                        width={896}
+                        widths={[400, 672, 896]}
+                        sizes="(min-width: 1024px) 400px, (min-width: 432px) 384px, calc(100vw - 48px)"
+                        priority
+                        class="aspect-4/5 w-full object-cover object-[50%_25%]"
+                    />
+                </div>
+                <figcaption
+                    class="intro-fade absolute right-4 bottom-4 left-4 flex items-center justify-between gap-3 rounded-2xl border border-white/15 bg-black/45 px-4 py-3 font-mono text-xs text-white backdrop-blur-md"
+                    style="--d: 900ms"
+                >
+                    <span class="flex items-center gap-2">
+                        <Icon name="map-marker-outline" size={16} />
+                        {SITE.location}
+                    </span>
+                    <span data-local-time hidden class="tabular">
+                        <time></time> GMT-5
+                    </span>
+                </figcaption>
+            </figure>
         </div>
     </section>
 
-    <section class="mx-auto flex max-w-280 flex-col gap-10 px-6 py-20">
+    <section class="mx-auto flex max-w-280 flex-col gap-12 px-6 py-24">
         <SectionHeading
+            index={sectionIndex(1)}
+            eyebrow="Trayectoria"
+            title="Experiencia"
+            href="/experience"
+            linkLabel="Ver el detalle"
+        />
+        {
+            featuredExperience?.feature && (
+                <article
+                    data-reveal
+                    data-spotlight-area
+                    class="relative isolate grid gap-10 overflow-hidden rounded-[2rem] bg-primary p-7 text-on-primary md:p-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-14 lg:p-14"
+                >
+                    <div
+                        data-spotlight
+                        aria-hidden="true"
+                        class="pointer-events-none absolute -top-64 -left-64 -z-10 size-128 rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--color-on-primary)_22%,transparent),transparent_65%)] opacity-0 transition-opacity duration-500"
+                    />
+                    <div
+                        aria-hidden="true"
+                        class="pointer-events-none absolute -right-40 -bottom-40 -z-10 size-112 rounded-full border border-on-primary/15"
+                    />
+                    <div
+                        aria-hidden="true"
+                        class="pointer-events-none absolute -right-24 -bottom-24 -z-10 size-80 rounded-full border border-on-primary/15"
+                    />
+                    <div class="flex flex-col gap-6">
+                        <span class="flex items-center gap-3 font-mono text-xs tracking-[0.18em] uppercase">
+                            <span class="h-px w-8 bg-on-primary/60" aria-hidden="true" />
+                            {experiencePeriod(featuredExperience)}
+                        </span>
+                        <h3 class="text-[clamp(3rem,11vw,7rem)] text-display">
+                            {featuredExperience.feature.name}
+                        </h3>
+                        <p class="max-w-lg text-xl leading-snug font-semibold text-pretty md:text-2xl">
+                            {featuredExperience.feature.product}
+                        </p>
+                        <p class="mt-auto leading-relaxed text-on-primary/80">
+                            {featuredExperience.feature.role}
+                            <br />
+                            {featuredExperience.company}
+                        </p>
+                    </div>
+                    <dl data-reveal-group class="self-center">
+                        {featuredExperience.feature.scope.map(
+                            ({ label, detail }, index) => (
+                                <div class="grid grid-cols-[2rem_minmax(0,1fr)] border-t border-on-primary/25 py-4 first:border-t-0 first:pt-0 last:pb-0">
+                                    <span
+                                        aria-hidden="true"
+                                        class="pt-0.5 font-mono text-xs text-on-primary/60"
+                                    >
+                                        {sectionIndex(index + 1)}
+                                    </span>
+                                    <div>
+                                        <dt class="font-semibold">{label}</dt>
+                                        <dd class="mt-0.5 text-[15px] leading-relaxed text-on-primary/80">
+                                            {detail}
+                                        </dd>
+                                    </div>
+                                </div>
+                            ),
+                        )}
+                    </dl>
+                </article>
+            )
+        }
+        <div data-reveal-group class="grid gap-x-12 gap-y-10 md:grid-cols-2">
+            {
+                otherExperience.map((exp) => (
+                    <article class="flex flex-col gap-2.5 border-t border-line pt-6">
+                        <span class="font-mono text-xs text-muted">
+                            {experiencePeriod(exp)}
+                        </span>
+                        <h3 class="text-xl leading-snug font-bold tracking-tight">
+                            {exp.title}
+                        </h3>
+                        <span class="font-semibold text-primary">
+                            {exp.company}
+                        </span>
+                        <p class="text-[15px] leading-relaxed text-pretty text-muted">
+                            {exp.summary}
+                        </p>
+                    </article>
+                ))
+            }
+        </div>
+    </section>
+
+    <section class="mx-auto flex max-w-280 flex-col gap-12 px-6 py-24">
+        <SectionHeading
+            index={sectionIndex(2)}
             eyebrow="Trabajo personal"
-            icon="folder-outline" title="Proyectos"
+            title="Proyectos"
             href="/projects"
-            linkLabel="Ver todos los proyectos"
+            linkLabel="Ver todos"
         />
         <div
+            data-reveal-group
             class:list={[
-                "grid gap-6 md:grid-cols-2",
+                "grid gap-5 md:grid-cols-2",
                 featuredProjects.length >= 3 && "lg:grid-cols-3",
             ]}
         >
@@ -176,45 +288,48 @@ const latestPosts = (await getPosts()).slice(0, 3);
         </div>
     </section>
 
-    <section class="border-y border-line bg-surface-alt">
-        <div class="mx-auto flex max-w-280 flex-col gap-10 px-6 py-20">
-            <SectionHeading eyebrow="Con qué trabajo" icon="git-branch" title="Tecnologías" />
-            <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-                {
-                    TECH_CATEGORIES.map((group) => (
-                        <section class="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-6">
-                            <h3 class="font-mono text-xs font-medium tracking-widest text-primary uppercase">
-                                {group.title}
-                            </h3>
-                            <ul class="flex flex-wrap gap-2">
-                                {group.items.map((id) => {
-                                    const tech = getTechnology(id);
-                                    return (
-                                        <li class="flex items-center gap-2 rounded-xl bg-surface-alt px-3 py-2 text-[15px] font-semibold">
-                                            <Icon name={tech.icon} size={18} />
-                                            {tech.name}
-                                        </li>
-                                    );
-                                })}
-                            </ul>
-                        </section>
-                    ))
-                }
-            </div>
+    <section class="mx-auto flex max-w-280 flex-col gap-12 px-6 py-24">
+        <SectionHeading
+            index={sectionIndex(3)}
+            eyebrow="Con qué trabajo"
+            title="Tecnologías"
+        />
+        <div data-reveal-group class="flex flex-col">
+            {
+                TECH_CATEGORIES.map((group) => (
+                    <section class="grid gap-4 border-b border-line py-6 first:pt-0 md:grid-cols-[16rem_minmax(0,1fr)] md:gap-8">
+                        <h3 class="pt-2 font-mono text-xs font-medium tracking-[0.18em] text-muted uppercase">
+                            {group.title}
+                        </h3>
+                        <ul class="flex flex-wrap gap-2">
+                            {group.items.map((id) => {
+                                const tech = getTechnology(id);
+                                return (
+                                    <li class="flex min-h-10 items-center gap-2 rounded-full border border-line bg-surface px-4 text-[15px] font-medium">
+                                        <Icon name={tech.icon} size={18} />
+                                        {tech.name}
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    </section>
+                ))
+            }
         </div>
     </section>
 
     {
         latestPosts.length > 0 && (
-            <section class="mx-auto flex max-w-280 flex-col gap-10 px-6 pt-20">
+            <section class="mx-auto flex max-w-280 flex-col gap-12 px-6 pt-24">
                 <SectionHeading
+                    index={sectionIndex(4)}
                     eyebrow="Escribo sobre lo que aprendo"
-                    icon="blog"
-                    title="Últimos artículos"
+                    title="Artículos"
                     href="/blog"
                     linkLabel="Ver el blog"
                 />
                 <div
+                    data-reveal-group
                     class:list={[
                         "grid gap-5",
                         latestPosts.length === 1
@@ -230,3 +345,23 @@ const latestPosts = (await getPosts()).slice(0, 3);
 
     <CtaBand />
 </PageLayout>
+
+<script>
+    const clock = document.querySelector<HTMLElement>("[data-local-time]");
+    const output = clock?.querySelector("time");
+
+    if (clock && output) {
+        const formatter = new Intl.DateTimeFormat("es-EC", {
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false,
+            timeZone: "America/Guayaquil",
+        });
+        const render = () => {
+            output.textContent = formatter.format(new Date());
+        };
+        render();
+        clock.hidden = false;
+        window.setInterval(render, 30_000);
+    }
+</script>

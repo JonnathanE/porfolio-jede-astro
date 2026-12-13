@@ -5,7 +5,8 @@
 @theme {
     /*Typography*/
     --font-sans: var(--font-onest);
-    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo,
+        Consolas, monospace;
 
     /*Colors*/
     --color-primary: var(--color-primary-value);
@@ -24,36 +25,54 @@
 
     /* Border radius */
     --radius-card: 1rem;
+
+    /* Motion: curvas de emilkowalski/skills */
+    --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 :root {
     color-scheme: light;
 
     --color-primary-value: #4338ca;
-    --color-primary-soft-value: #eceefe;
+    --color-primary-soft-value: #e9eafd;
     --color-on-primary-value: #ffffff;
     --color-accent-value: #f59e0b;
     --color-on-accent-value: #1a1100;
-    --color-surface-value: #ffffff;
-    --color-surface-alt-value: #f4f5f9;
-    --color-line-value: #e2e4ec;
-    --color-text-value: #0a0a0a;
-    --color-muted-value: #404040;
+    --color-surface-value: #fbfbf9;
+    --color-surface-alt-value: #f1f1ed;
+    --color-line-value: #e2e2dc;
+    --color-text-value: #0c0c0e;
+    --color-muted-value: #4a4a50;
 }
 
 :root.dark {
     color-scheme: dark;
 
-    --color-primary-value: #818cf8;
-    --color-primary-soft-value: #23244a;
+    --color-primary-value: #8b93fa;
+    --color-primary-soft-value: #1f2044;
     --color-on-primary-value: #0b0b0d;
     --color-accent-value: #fbbf24;
     --color-on-accent-value: #1a1100;
-    --color-surface-value: #0b0b0d;
-    --color-surface-alt-value: #161619;
-    --color-line-value: #2c2c33;
-    --color-text-value: #ffffff;
-    --color-muted-value: #d0d0d6;
+    --color-surface-value: #0a0a0c;
+    --color-surface-alt-value: #141417;
+    --color-line-value: #26262c;
+    --color-text-value: #f5f5f4;
+    --color-muted-value: #a8a8b0;
+}
+
+/* Bloques que se ven oscuros en ambos temas (por ejemplo, la banda CTA). */
+.scheme-dark {
+    color-scheme: dark;
+
+    --color-primary: #8b93fa;
+    --color-primary-soft: #1f2044;
+    --color-on-primary: #0b0b0d;
+    --color-surface: #0c0c0e;
+    --color-surface-alt: #17171a;
+    --color-line: #2c2c33;
+    --color-text: #f5f5f4;
+    --color-muted: #a8a8b0;
 }
 
 html {
@@ -75,14 +94,264 @@ html {
         background-color: var(--color-primary);
         color: var(--color-on-primary);
     }
+
+    :is(h1, h2, h3) {
+        text-wrap: balance;
+    }
 }
 
 body {
     overflow-x: hidden;
 }
 
+/* ------------------------------------------------------------------ */
+/* Tipografía display                                                  */
+/* ------------------------------------------------------------------ */
+
+@utility text-display {
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 0.92;
+}
+
+@utility tabular {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Subrayado que crece desde la izquierda. */
+@utility link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 1px;
+    transition: background-size 300ms var(--ease-out-strong);
+
+    @media (hover: hover) and (pointer: fine) {
+        &:hover {
+            background-size: 100% 1px;
+        }
+    }
+
+    &:focus-visible {
+        background-size: 100% 1px;
+    }
+}
+
+@utility bg-dot-grid {
+    background-image: radial-gradient(
+        color-mix(in oklab, var(--color-text) 14%, transparent) 1px,
+        transparent 1px
+    );
+    background-size: 22px 22px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Entrada al cargar (hero y encabezados de página): solo CSS          */
+/* ------------------------------------------------------------------ */
+
+@keyframes line-up {
+    from {
+        transform: translateY(110%);
+    }
+}
+
+@keyframes intro-fade {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+        filter: blur(4px);
+    }
+}
+
+@keyframes mask-reveal {
+    from {
+        clip-path: inset(100% 0 0 0);
+    }
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+@keyframes settle {
+    from {
+        transform: scale(1.14);
+    }
+}
+
+@keyframes fade-only {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes ping-soft {
+    75%,
+    100% {
+        transform: scale(2.4);
+        opacity: 0;
+    }
+}
+
+/* La línea recorta su texto; el padding deja espacio a los descendentes. */
+.intro-line {
+    display: block;
+    overflow: clip;
+    padding-block-end: 0.12em;
+    margin-block-end: -0.12em;
+}
+
+.intro-line > span {
+    display: block;
+    animation: line-up 1000ms var(--ease-out-strong) var(--d, 0ms) both;
+}
+
+.intro-fade {
+    animation: intro-fade 800ms var(--ease-out-strong) var(--d, 0ms) both;
+}
+
+.intro-mask {
+    animation: mask-reveal 1100ms var(--ease-in-out-strong) var(--d, 0ms) both;
+}
+
+.intro-mask :is(img, picture) {
+    animation: settle 1500ms var(--ease-out-strong) var(--d, 0ms) both;
+}
+
+.ping-soft {
+    animation: ping-soft 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* ------------------------------------------------------------------ */
+/* Revelado al hacer scroll (ver src/scripts/motion.ts)                */
+/* ------------------------------------------------------------------ */
+
+@keyframes reveal-up {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+        filter: blur(4px);
+    }
+}
+
+.js [data-reveal]:not([data-revealed]),
+.js [data-reveal-group]:not([data-revealed]) > * {
+    opacity: 0;
+}
+
+.js [data-reveal][data-revealed],
+.js [data-reveal-group][data-revealed] > * {
+    animation: reveal-up 750ms var(--ease-out-strong) var(--reveal-delay, 0ms)
+        both;
+}
+
+/* ------------------------------------------------------------------ */
+/* Transiciones entre páginas (View Transitions entre documentos)      */
+/* ------------------------------------------------------------------ */
+
+@view-transition {
+    navigation: auto;
+}
+
+@keyframes vt-out {
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes vt-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+}
+
+::view-transition-old(root) {
+    animation: vt-out 160ms ease both;
+}
+
+::view-transition-new(root) {
+    animation: vt-in 420ms var(--ease-out-strong) 60ms both;
+}
+
+.site-header {
+    view-transition-name: site-header;
+}
+
+.nav-indicator {
+    view-transition-name: nav-indicator;
+}
+
+::view-transition-group(nav-indicator) {
+    animation-duration: 450ms;
+    animation-timing-function: var(--ease-in-out-strong);
+}
+
+/* Cambio de tema: un círculo que crece desde el botón. */
+.theme-vt .site-header,
+.theme-vt .nav-indicator {
+    view-transition-name: none;
+}
+
+.theme-vt::view-transition-old(root),
+.theme-vt::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+/* ------------------------------------------------------------------ */
+/* Barra de progreso de lectura                                        */
+/* ------------------------------------------------------------------ */
+
+@keyframes grow-x {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+
+.reading-progress {
+    display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+    .reading-progress {
+        display: block;
+        transform-origin: left;
+        animation: grow-x linear both;
+        animation-timeline: scroll(root);
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Movimiento reducido: se conserva la opacidad, se quita el movimiento */
+/* ------------------------------------------------------------------ */
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
+    }
+
+    .intro-line > span,
+    .intro-mask :is(img, picture) {
+        animation: none;
+    }
+
+    .intro-fade,
+    .intro-mask,
+    .js [data-reveal][data-revealed],
+    .js [data-reveal-group][data-revealed] > * {
+        animation: fade-only 300ms ease both;
+    }
+
+    .ping-soft {
+        animation: none;
+    }
+
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
     }
 }

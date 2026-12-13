@@ -18,8 +18,9 @@ const projects = await getProjects();
             description={`Una selección de proyectos en los que he trabajado. ${projects.length} en total.`}
         />
         <div
+            data-reveal-group
             class:list={[
-                "grid gap-6 md:grid-cols-2",
+                "grid gap-5 md:grid-cols-2",
                 projects.length >= 3 && "lg:grid-cols-3",
             ]}
         >

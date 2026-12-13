@@ -44,9 +44,9 @@ const pillars = [
             description="Quién soy, cómo trabajo y qué me mueve."
         />
 
-        <section class="flex flex-wrap items-start gap-12">
+        <section data-reveal class="flex flex-wrap items-start gap-12">
             <div class="flex min-w-0 flex-1 basis-130 flex-col gap-5">
-                <h2 class="text-3xl font-extrabold leading-tight tracking-tight">
+                <h2 class="text-[clamp(2rem,4.5vw,3.25rem)] text-display">
                     Construyendo experiencias digitales con sentido
                 </h2>
                 <div class="flex flex-wrap gap-2">
@@ -69,7 +69,7 @@ const pillars = [
                     alt="Ilustración de perfil"
                     formats={["webp", "jpg"]}
                     width={700}
-                    class="w-full max-w-sm rounded-3xl border border-line"
+                    class="w-full max-w-sm rounded-[2rem] border border-line"
                 />
             </div>
         </section>
@@ -86,11 +86,14 @@ const pillars = [
                     Qué me impulsa
                 </h2>
             </div>
-            <div class="grid gap-5 md:grid-cols-3">
+            <div data-reveal-group class="grid gap-5 md:grid-cols-3">
                 {
-                    pillars.map((pillar) => (
-                        <article class="flex flex-col gap-2.5 rounded-2xl border border-line p-6">
-                            <h3 class="text-xl font-bold">{pillar.title}</h3>
+                    pillars.map((pillar, index) => (
+                        <article class="flex flex-col gap-3 rounded-3xl border border-line bg-surface p-7">
+                            <span aria-hidden="true" class="font-mono text-xs text-primary">
+                                {String(index + 1).padStart(2, "0")}
+                            </span>
+                            <h3 class="text-2xl font-bold tracking-tight">{pillar.title}</h3>
                             <p class="text-[15px] leading-relaxed text-muted">
                                 {pillar.text}
                             </p>
@@ -113,7 +116,8 @@ const pillars = [
                 </h2>
             </div>
             <article
-                class="flex max-w-2xl flex-wrap items-center gap-5 rounded-2xl border border-line bg-surface-alt p-6"
+                data-reveal
+                class="flex max-w-2xl flex-wrap items-center gap-5 rounded-3xl border border-line bg-surface-alt p-6"
             >
                 <Image
                     src={UnlLogo}
@@ -155,7 +159,7 @@ const pillars = [
             <dialog
                 id="degree-dialog"
                 aria-label="Título de Ingeniería en Sistemas"
-                class="m-auto w-[min(92vw,56rem)] rounded-2xl border border-line bg-surface p-4 text-text backdrop:bg-black/70"
+                class="degree-dialog m-auto w-[min(92vw,56rem)] rounded-3xl border border-line bg-surface p-4 text-text"
             >
                 <div class="flex flex-col gap-3">
                     <div class="flex items-center justify-between gap-4">
@@ -166,7 +170,7 @@ const pillars = [
                             type="button"
                             id="close-degree"
                             aria-label="Cerrar"
-                            class="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-line text-xl hover:bg-surface-alt"
+                            class="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-line text-xl transition-[background-color,transform] duration-150 ease-out-strong hover:bg-surface-alt active:scale-[0.94]"
                         >
                             ×
                         </button>
@@ -193,7 +197,7 @@ const pillars = [
                     Cursos
                 </h2>
             </div>
-            <ul id="courses-list" class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <ul id="courses-list" data-reveal-group class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {
                     COURSES.map((course, index) => (
                         <CourseCard
@@ -219,9 +223,10 @@ const pillars = [
         </section>
 
         <section
-            class="flex flex-col gap-5 rounded-2xl border border-line bg-surface-alt p-8"
+            data-reveal
+            class="flex flex-wrap items-center justify-between gap-6 rounded-[2rem] border border-line bg-surface-alt p-8 md:p-10"
         >
-            <h2 class="text-2xl font-bold">¿Hablamos?</h2>
+            <h2 class="text-3xl font-bold tracking-tight">¿Hablamos?</h2>
             <div class="flex flex-wrap gap-3">
                 <Button href="/contact">Contáctame</Button>
                 <Button href={SITE.cv} variant="outline" target="_blank">
@@ -264,3 +269,58 @@ const pillars = [
         });
     }
 </script>
+
+<style>
+    /* Receta de modal: scale(0.96) y opacidad en 250 ms; la salida es más rápida. */
+    .degree-dialog {
+        opacity: 0;
+        transform: scale(0.96);
+        transition:
+            opacity 180ms var(--ease-out-strong),
+            transform 180ms var(--ease-out-strong),
+            overlay 180ms allow-discrete,
+            display 180ms allow-discrete;
+    }
+
+    .degree-dialog[open] {
+        opacity: 1;
+        transform: scale(1);
+        transition-duration: 250ms;
+    }
+
+    @starting-style {
+        .degree-dialog[open] {
+            opacity: 0;
+            transform: scale(0.96);
+        }
+    }
+
+    .degree-dialog::backdrop {
+        background-color: rgb(0 0 0 / 0);
+        backdrop-filter: blur(0);
+        transition:
+            background-color 250ms var(--ease-out-strong),
+            backdrop-filter 250ms var(--ease-out-strong),
+            overlay 250ms allow-discrete,
+            display 250ms allow-discrete;
+    }
+
+    .degree-dialog[open]::backdrop {
+        background-color: rgb(0 0 0 / 0.7);
+        backdrop-filter: blur(4px);
+    }
+
+    @starting-style {
+        .degree-dialog[open]::backdrop {
+            background-color: rgb(0 0 0 / 0);
+            backdrop-filter: blur(0);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .degree-dialog,
+        .degree-dialog[open] {
+            transform: none;
+        }
+    }
+</style>

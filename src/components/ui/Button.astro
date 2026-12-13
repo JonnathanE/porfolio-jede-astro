@@ -7,6 +7,8 @@ interface Props {
     type?: "button" | "submit" | "reset";
     target?: "_blank" | "_self" | "_parent" | "_top";
     class?: string;
+    [key: `data-${string}`]: string | undefined;
+    [key: `aria-${string}`]: string | undefined;
 }
 
 const {
@@ -18,17 +20,19 @@ const {
     ...rest
 } = Astro.props;
 
+// Feedback al presionar: scale(0.97) en 160 ms con ease-out fuerte.
 const base =
-    "inline-flex items-center justify-center gap-2 font-bold rounded-xl transition-opacity duration-200 cursor-pointer hover:opacity-90";
+    "group/button inline-flex items-center justify-center gap-2 rounded-full font-semibold cursor-pointer select-none transition-[transform,background-color,border-color,color,opacity] duration-160 ease-out-strong active:scale-[0.97] disabled:pointer-events-none";
 
 const variants = {
-    primary: "bg-primary text-on-primary",
-    outline: "border-[1.5px] border-text text-text",
+    primary: "bg-primary text-on-primary hover:bg-primary/88",
+    outline:
+        "border border-line bg-surface text-text hover:border-text/40 hover:bg-surface-alt",
 };
 
 const sizes = {
-    md: "min-h-12 px-6 text-base",
-    lg: "min-h-14 px-8 text-lg",
+    md: "min-h-12 px-6 text-[15px]",
+    lg: "min-h-14 px-8 text-base",
 };
 
 const classes = [base, variants[variant], sizes[size], className].join(" ");

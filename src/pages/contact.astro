@@ -6,7 +6,7 @@ import { SITE } from "@/constants/site";
 import { socialLinks } from "@/constants/socialLinks";
 
 const fieldClass =
-    "w-full rounded-xl border border-line bg-surface-alt px-4 text-text placeholder:text-muted/70 focus-visible:outline-2 focus-visible:outline-primary";
+    "w-full rounded-2xl border border-line bg-surface-alt px-4 text-text transition-[border-color,background-color,box-shadow] duration-200 ease-out placeholder:text-muted/70 hover:border-text/25 focus-visible:border-primary focus-visible:bg-surface focus-visible:shadow-[0_0_0_4px_color-mix(in_oklab,var(--color-primary)_18%,transparent)] focus-visible:outline-none";
 ---
 
 <PageLayout
@@ -24,7 +24,8 @@ const fieldClass =
             <form
                 id="contactForm"
                 method="post"
-                class="flex min-w-0 flex-1 basis-130 flex-col gap-5 rounded-2xl border border-line p-8"
+                data-reveal
+                class="flex min-w-0 flex-1 basis-130 flex-col gap-5 rounded-[2rem] border border-line bg-surface p-6 md:p-10"
             >
                 <div class="flex flex-col gap-2">
                     <label for="nombre" class="font-semibold">Nombre</label>
@@ -76,7 +77,7 @@ const fieldClass =
                         autocomplete="off"
                     />
                 </div>
-                <Button type="submit" class="self-start disabled:opacity-60">
+                <Button type="submit" size="lg" class="self-start disabled:opacity-60">
                     Enviar mensaje
                 </Button>
                 <p
@@ -88,26 +89,26 @@ const fieldClass =
                 </p>
             </form>
 
-            <aside class="flex min-w-0 flex-1 basis-72 flex-col gap-4">
+            <aside data-reveal-group class="flex min-w-0 flex-1 basis-72 flex-col gap-4">
                 <div
-                    class="flex flex-col gap-2.5 rounded-2xl border border-line bg-surface-alt p-6"
+                    class="flex flex-col gap-2.5 rounded-3xl border border-line bg-surface-alt p-6"
                 >
-                    <span class="font-mono text-xs tracking-widest text-muted">
+                    <span class="font-mono text-xs tracking-[0.18em] text-muted">
                         CORREO
                     </span>
                     <a
                         href="#contactForm"
                         data-email={SITE.emailEncoded}
-                        class="break-all text-lg font-bold hover:underline"
+                        class="link-underline self-start break-all text-lg font-bold"
                     >
                         Escríbeme un correo
                     </a>
                 </div>
                 <div
-                    class="flex flex-col gap-1 rounded-2xl border border-line bg-surface-alt p-6"
+                    class="flex flex-col gap-1 rounded-3xl border border-line bg-surface-alt p-6"
                 >
                     <span
-                        class="mb-1.5 font-mono text-xs tracking-widest text-muted"
+                        class="mb-1.5 font-mono text-xs tracking-[0.18em] text-muted"
                     >
                         REDES
                     </span>
@@ -117,14 +118,15 @@ const fieldClass =
                                 href={href}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                class="flex min-h-11 items-center font-semibold hover:underline"
+                                class="group flex min-h-11 items-center justify-between font-semibold"
                             >
-                                {label} ↗
+                                <span class="link-underline">{label}</span>
+                                <span aria-hidden="true" class="text-muted transition-transform duration-300 ease-out-strong group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
                             </a>
                         ))
                     }
                 </div>
-                <div class="rounded-2xl border border-line p-6 text-muted">
+                <div class="rounded-3xl border border-line p-6 text-muted">
                     {SITE.location}
                 </div>
             </aside>
