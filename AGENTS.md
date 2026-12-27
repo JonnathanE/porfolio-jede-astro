@@ -4,7 +4,7 @@ Guidance for autonomous coding agents working in this repository.
 
 ## Project Snapshot
 
-- Stack: Astro 5, TypeScript (strict), Tailwind CSS v4, `astro-icon`.
+- Stack: Astro 7, TypeScript (strict), Tailwind CSS v4, `astro-icon`.
 - Package manager in active use: Bun (`bun.lock` present).
 - Language/content tone: mostly Spanish UI copy.
 - Build output: `dist/` (generated; do not edit manually).
@@ -138,6 +138,21 @@ If Jest is added instead, use:
 - Existing UX copy is Spanish-first; keep tone and language consistent.
 - Preserve diacritics and proper casing in user-facing text.
 - Keep labels concise and action-oriented.
+
+## Commits and Pull Requests
+
+- Follow [Conventional Commits](https://www.conventionalcommits.org/):
+  `<type>(<optional scope>): <description>`.
+- Allowed types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`,
+  `build`, `ci`, `chore`, `revert`.
+- Write the description in English, imperative mood, lowercase, no final period.
+- Use the body to explain what changed and why when it is not obvious.
+- Mark breaking changes with `!` after the type/scope or a `BREAKING CHANGE:`
+  footer.
+- Keep each commit focused on a single logical change.
+- Do not add co-authors to commits or PRs: no `Co-Authored-By` trailers.
+- Do not add AI attribution to commits or PRs, such as
+  "Generated with Claude Code".
 
 ## Files and Paths to Avoid Editing
 
