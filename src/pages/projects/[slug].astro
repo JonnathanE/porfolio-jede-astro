@@ -8,6 +8,7 @@ import Prose from "@/components/ui/Prose.astro";
 import Tag from "@/components/ui/Tag.astro";
 import TechTag from "@/components/ui/TechTag.astro";
 import ProjectGallery from "@/components/widgets/ProjectGallery.astro";
+import TableOfContents from "@/components/widgets/TableOfContents.astro";
 import { formatProjectDate, getProjects, type Project } from "@utils/projects";
 
 export const getStaticPaths = (async () =>
@@ -23,7 +24,7 @@ interface Props {
 const { project } = Astro.props;
 const { title, summary, date, tag, category, role, tech, images, siteUrl, repoUrl } =
     project.data;
-const { Content } = await render(project);
+const { Content, headings } = await render(project);
 ---
 
 <PageLayout
@@ -31,6 +32,7 @@ const { Content } = await render(project);
     description={summary}
     readingProgress
 >
+    <TableOfContents headings={headings} />
     <div class="mx-auto flex max-w-215 flex-col gap-8 px-6 pt-12 pb-20">
         <a
             href="/projects"

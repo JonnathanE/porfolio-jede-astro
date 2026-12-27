@@ -6,6 +6,7 @@ import PageLayout from "@layouts/PageLayout.astro";
 import Button from "@/components/ui/Button.astro";
 import Prose from "@/components/ui/Prose.astro";
 import Tag from "@/components/ui/Tag.astro";
+import TableOfContents from "@/components/widgets/TableOfContents.astro";
 import { formatPostDate, getPosts, getReadingTime, type Post } from "@utils/blog";
 
 export const getStaticPaths = (async () =>
@@ -20,10 +21,11 @@ interface Props {
 
 const { post } = Astro.props;
 const { title, excerpt, date, category, tags } = post.data;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 ---
 
 <PageLayout title={`${title} | Blog`} description={excerpt} readingProgress>
+    <TableOfContents headings={headings} />
     <div class="mx-auto flex max-w-190 flex-col gap-8 px-6 pt-12 pb-20">
         <a
             href="/blog"

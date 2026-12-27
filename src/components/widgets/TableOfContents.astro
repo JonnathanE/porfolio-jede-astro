@@ -1,0 +1,140 @@
+---
+import type { MarkdownHeading } from "astro";
+
+interface Props {
+    headings: MarkdownHeading[];
+}
+
+const headings = Astro.props.headings.filter(
+    ({ depth }) => depth === 2 || depth === 3,
+);
+---
+
+{
+    headings.length > 1 && (
+        <nav
+            data-toc
+            aria-label="Índice de contenidos"
+            class="group/toc fixed top-1/2 left-4 z-40 hidden -translate-y-1/2 lg:block print:hidden"
+        >
+            {/* tabindex permite abrir el panel al tocar en pantallas táctiles. */}
+            <div
+                data-toc-rail
+                tabindex="-1"
+                aria-hidden="true"
+                class="flex max-h-[70vh] w-10 flex-col overflow-hidden py-2 pl-2 outline-none transition-opacity duration-200 group-focus-within/toc:opacity-0 group-hover/toc:opacity-0"
+            >
+                {headings.map(({ depth, slug }) => (
+                    <span
+                        data-toc-mark={slug}
+                        class="flex h-3 min-h-0 items-center before:h-0.5 before:rounded-full before:bg-muted/50 before:transition-[width,background-color] before:duration-200 before:ease-out-strong data-active:before:w-5 data-active:before:bg-text"
+                        class:list={[
+                            depth === 2 ? "before:w-3" : "before:w-1.5",
+                        ]}
+                    />
+                ))}
+            </div>
+
+            <div class="pointer-events-none absolute top-1/2 left-0 w-80 -translate-x-2 -translate-y-1/2 rounded-card border border-line bg-surface-alt opacity-0 shadow-xl transition-[opacity,transform] duration-200 ease-out-strong group-focus-within/toc:pointer-events-auto group-focus-within/toc:translate-x-0 group-focus-within/toc:opacity-100 group-hover/toc:pointer-events-auto group-hover/toc:translate-x-0 group-hover/toc:opacity-100 motion-reduce:translate-x-0">
+                <div
+                    data-toc-list
+                    class="max-h-[70vh] overflow-y-auto overscroll-contain py-4 pr-4 pl-6 [scrollbar-width:thin]"
+                >
+                    <ul class="border-l border-line">
+                        {headings.map(({ depth, slug, text }) => (
+                            <li>
+                                <a
+                                    href={`#${slug}`}
+                                    title={text}
+                                    class="relative block truncate py-1.5 pr-2 text-[15px] text-muted transition-colors duration-150 before:absolute before:inset-y-2 before:-left-px before:w-0.5 before:rounded-full hover:text-text focus-visible:-outline-offset-2 aria-[current=location]:font-semibold aria-[current=location]:text-text aria-[current=location]:before:bg-text"
+                                    class:list={[depth === 2 ? "pl-4" : "pl-9"]}
+                                >
+                                    {text}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    )
+}
+
+<script>
+    // Margen bajo el encabezado fijo; algo mayor que el scroll-margin de Prose.
+    const ACTIVE_OFFSET_PX = 120;
+
+    const setUpToc = (toc: HTMLElement) => {
+        const list = toc.querySelector<HTMLElement>("[data-toc-list]");
+        const marks = Array.from(
+            toc.querySelectorAll<HTMLElement>("[data-toc-mark]"),
+        );
+        const entries = marks.flatMap((mark) => {
+            const id = mark.dataset.tocMark ?? "";
+            const heading = document.getElementById(id);
+            const link = toc.querySelector<HTMLAnchorElement>(
+                `a[href="#${CSS.escape(id)}"]`,
+            );
+            return heading && link ? [{ mark, heading, link }] : [];
+        });
+        if (!list || entries.length === 0) return;
+
+        let activeIndex = -1;
+        let frame = 0;
+
+        const centerActiveLink = () => {
+            const link = entries[activeIndex]?.link;
+            if (!link) return;
+            const offset =
+                link.getBoundingClientRect().top -
+                list.getBoundingClientRect().top;
+            list.scrollTop +=
+                offset - (list.clientHeight - link.offsetHeight) / 2;
+        };
+
+        const update = () => {
+            frame = 0;
+            const next = Math.max(
+                0,
+                entries.findLastIndex(
+                    ({ heading }) =>
+                        heading.getBoundingClientRect().top <= ACTIVE_OFFSET_PX,
+                ),
+            );
+            if (next === activeIndex) return;
+
+            entries[activeIndex]?.mark.removeAttribute("data-active");
+            entries[activeIndex]?.link.removeAttribute("aria-current");
+            activeIndex = next;
+            entries[next].mark.setAttribute("data-active", "");
+            entries[next].link.setAttribute("aria-current", "location");
+            // No se mueve la lista mientras el usuario la está usando.
+            if (!toc.matches(":hover, :focus-within")) centerActiveLink();
+        };
+
+        const requestUpdate = () => {
+            if (!frame) frame = requestAnimationFrame(update);
+        };
+
+        const releaseFocus = () => {
+            const focused = document.activeElement;
+            if (focused instanceof HTMLElement && toc.contains(focused)) {
+                focused.blur();
+            }
+        };
+
+        window.addEventListener("scroll", requestUpdate, { passive: true });
+        window.addEventListener("resize", requestUpdate);
+        toc.addEventListener("mouseenter", centerActiveLink);
+        toc.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") releaseFocus();
+        });
+        // Al elegir un título se suelta el foco para que el panel se cierre.
+        entries.forEach(({ link }) =>
+            link.addEventListener("click", releaseFocus),
+        );
+        update();
+    };
+
+    document.querySelectorAll<HTMLElement>("[data-toc]").forEach(setUpToc);
+</script>
