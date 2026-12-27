@@ -23,6 +23,7 @@ const { class: className, ...attrs } = Astro.props;
     /* El HTML generado desde Markdown no admite clases, así que se estiliza aquí. */
     .prose-content :global(:is(h2, h3)) {
         margin-top: 1rem;
+        scroll-margin-top: 6rem;
         font-weight: 700;
         line-height: 1.375;
         color: var(--color-text);
